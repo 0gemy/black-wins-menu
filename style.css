@@ -239,7 +239,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
 .bw-wave #bwCream .c1{stop-color:#f8ecd3}
 .bw-wave #bwCream .c2{stop-color:var(--bg)}
 [data-theme=dark] .bw-wave #bwCream .c1{stop-color:#1d1411}
-.bw-gold-g{filter:drop-shadow(0 0 calc(5 * var(--u)) rgba(255,193,108,.5)) drop-shadow(0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgba(110,55,10,.22))}
+.bw-gold-g{filter:drop-shadow(0 0 calc(3 * var(--u)) rgba(255,193,108,.28)) drop-shadow(0 calc(1.2 * var(--u)) calc(2.5 * var(--u)) rgba(110,55,10,.18))}
 .bw-doodle{position:absolute;top:calc(-40 * var(--u));left:0;width:calc(285 * var(--u));height:auto;
   z-index:1;pointer-events:none}
 .bw-row{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:flex-start;
