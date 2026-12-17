@@ -3,10 +3,9 @@ const fmt=n=>n.toLocaleString('en')+' ج';
 const cart={}; // key -> {n,l,p,q}
 const store=JSON.parse(localStorage.getItem('bw')||'{}');
 
-/* theme */
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('bw-theme',t)}
-setTheme(localStorage.getItem('bw-theme')||document.documentElement.dataset.theme||'dark');
-$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+/* one look only: the light cream theme, no toggle */
+try{localStorage.removeItem('bw-theme')}catch(e){}
+document.documentElement.dataset.theme='light';
 
 /* render menu */
 const menuEl=$('#menu'),catsEl=$('#cats');
@@ -135,6 +134,19 @@ function spy(){
 }
 addEventListener('scroll',spy,{passive:true});spy();
 
+/* sticky header: opaque once the artwork has scrolled past it */
+(function(){
+  const hb=$('#headbar'),bn=document.querySelector('.bw-banner');
+  if(!hb||!bn)return;
+  let lim=0;
+  const calc=()=>{lim=bn.offsetTop+bn.offsetHeight-hb.offsetHeight};
+  const sync=()=>{hb.classList.toggle('stuck',scrollY>lim+0.5)};
+  calc();sync();
+  addEventListener('scroll',sync,{passive:true});
+  addEventListener('resize',()=>{calc();sync()},{passive:true});
+  addEventListener('load',()=>{calc();sync()});
+})();
+
 /* preloader */
 const hide=()=>setTimeout(()=>$('#preloader').classList.add('done'),900);
 document.readyState==='complete'?hide():addEventListener('load',hide);
@@ -158,7 +170,7 @@ function runSearch(){const q=qEl.value;let any=false;
   document.querySelectorAll('.sec').forEach(sec=>{let n=0;sec.querySelectorAll('.card').forEach(c=>{const m=matches(c,q);c.hidden=!m;if(m){n++;c.classList.add('in')}});sec.hidden=n===0;if(n)any=true});
   emptyEl.hidden=any||!q.trim();$('#qClear').hidden=!q;
   document.body.classList.toggle('searching',!!q.trim());
-  if(q.trim()){const sb=document.querySelector('.searchbar');const y=sb.getBoundingClientRect().top+scrollY-130;if(Math.abs(scrollY-y)>2&&scrollY>y)window.scrollTo({top:y,behavior:'instant'})}}
+  if(q.trim()){const sb=document.querySelector('.searchbar');const hb=$('#headbar'),cn=$('#catnav');const off=(hb?hb.offsetHeight:0)+(cn?cn.offsetHeight:0)+8;const y=sb.getBoundingClientRect().top+scrollY-off;if(Math.abs(scrollY-y)>2&&scrollY>y)window.scrollTo({top:y,behavior:'instant'})}}
 qEl.addEventListener('input',runSearch);
 $('#qClear').onclick=()=>{qEl.value='';runSearch();qEl.focus()};
 
