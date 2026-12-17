@@ -13,6 +13,9 @@ const menuEl=$('#menu'),catsEl=$('#cats');
 const PH={pizza:"photo-1622880833523-7cf1c0bd4296",fatayer:"photo-1650142700227-ebd74e00d84e","fatir-sand":"photo-1665579479833-51cf6e4c6f23",sweet:"photo-1650330144213-e16d339a88f0","crepe-chicken":"photo-1535381987-2075e3077deb","crepe-meat":"photo-1535381987-2075e3077deb",mix:"photo-1535381987-2075e3077deb",shawarma:"photo-1665579479833-51cf6e4c6f23",arabic:"photo-1696950170773-db0bf33ca0ca",kilo:"photo-1767354063817-ad6d91d39478",fatta:"photo-1643995531740-01c3267fe2d9",syrian:"photo-1756137951022-93f3e83282e1",starters:"photo-1690965044177-f4870bdb22d9",sauces:"photo-1564115895589-c8c6bd1076f8","grill-chicken":"photo-1757961047502-0c0351ae7a48","grill-kofta":"photo-1764032754057-8a5fbfa8ea96","grill-meals":"photo-1767354063817-ad6d91d39478",offers:"photo-1677048547513-7701d262113e",rizo:"photo-1643995531740-01c3267fe2d9",tasweyat:"photo-1609722719705-11f7c7472b5c",extras:"photo-1690965044177-f4870bdb22d9"};
 const phUrl=id=>PH[id]?`https://images.unsplash.com/${PH[id]}?auto=format&fit=crop&w=900&h=360&q=70`:'';
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* bundled stand-in photo: used for any item with no photo of its own (bw_items.img).
+   Swap the file, or upload per-item photos from the dashboard, no layout change needed. */
+const ITEM_IMG='photos/item.jpg';
 let cards=[],secs=[];
 function orderMenu(list){const first=['grill-chicken','grill-kofta','grill-meals'];const keep=(list||[]).filter(s=>s.id!=='offers');
  const g=first.map(id=>keep.find(s=>s.id===id)).filter(Boolean);const rest=keep.filter(s=>!first.includes(s.id));return g.concat(rest);}
@@ -26,8 +29,9 @@ function buildMenu(list){
   s.innerHTML=`${bnr?`<div class="banner" style="background-image:url(${esc(bnr)})">${sec.id.startsWith('grill')?'<span class="tag">تخصصنا</span>':''}<h2>${esc(sec.title)}</h2></div>`:`<h2>${esc(sec.title)}</h2>`}${sec.note?`<div class="note">${esc(sec.note)}</div>`:''}<div class="grid"></div>`;
   const g=s.querySelector('.grid');
   sec.items.forEach(it=>{
-   const c=document.createElement('div');c.className='card '+(it.img?'hasimg ':'')+(it.v.length===1&&!it.v[0].l?'single':'multi');
-   c.innerHTML=`${it.img?`<img class="thumb" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="hd"><h3>${esc(it.n)}</h3>${it.d?`<div class="d">${esc(it.d)}</div>`:''}</div><div class="vars"></div>`;
+   const c=document.createElement('div');c.className='card hasimg '+(it.v.length===1&&!it.v[0].l?'single':'multi');
+   const psrc=it.img||ITEM_IMG;
+   c.innerHTML=`<img class="thumb" src="${esc(psrc)}" alt="${esc(it.n)}" tabindex="0" role="button" loading="lazy" decoding="async" onerror="this.closest('.card').classList.remove('hasimg');this.remove()"><div class="body"><div class="hd"><h3>${esc(it.n)}</h3>${it.d?`<div class="d">${esc(it.d)}</div>`:''}</div><div class="vars"></div></div>`;
    const vs=c.querySelector('.vars');
    it.v.forEach(v=>{
     const key=it.n+'|'+v.l;
@@ -191,18 +195,28 @@ async function loadRemoteMenu(){
 }
 /* image lightbox */
 let lbEl=null;
-function openLightbox(src){
+function closeLb(){if(!lbEl)return;lbEl.classList.remove('on');document.documentElement.classList.remove('lbopen');}
+function openLightbox(src,cap){
  if(!lbEl){
   lbEl=document.createElement('div');lbEl.id='lb';
-  lbEl.innerHTML='<button id="lbX" aria-label="إغلاق">✕</button><img alt="">';
-  lbEl.addEventListener('click',()=>lbEl.classList.remove('on'));
+  lbEl.setAttribute('role','dialog');lbEl.setAttribute('aria-modal','true');lbEl.setAttribute('aria-label','عرض الصورة');
+  lbEl.innerHTML='<button id="lbX" type="button" aria-label="إغلاق">✕</button><figure><img alt=""><figcaption class="cap"></figcaption></figure>';
+  lbEl.addEventListener('click',e=>{if(e.target===lbEl||e.target.closest('#lbX'))closeLb();});
   document.body.appendChild(lbEl);
  }
- lbEl.querySelector('img').src=src;lbEl.classList.add('on');
+ const im=lbEl.querySelector('img'),cp=lbEl.querySelector('.cap');
+ im.src=src;im.alt=cap||'';cp.textContent=cap||'';cp.hidden=!cap;
+ lbEl.classList.add('on');document.documentElement.classList.add('lbopen');
 }
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&lbEl&&lbEl.classList.contains('on')){closeLb();return;}
+ if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('thumb')){
+  e.preventDefault();const h=e.target.closest('.card').querySelector('h3');openLightbox(e.target.src,h?h.textContent.trim():'');
+ }
+});
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('.card .thumb');
- if(t&&t.src){e.preventDefault();openLightbox(t.src);}
+ if(t&&t.src){e.preventDefault();const h=t.closest('.card').querySelector('h3');openLightbox(t.src,h?h.textContent.trim():'');}
 });
 buildMenu();
 loadRemoteMenu();
