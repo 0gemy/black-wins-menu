@@ -182,7 +182,7 @@ $('#copyLink').onclick=async()=>{const b=$('#copyLink');try{await navigator.clip
 (function(){const m=$('#confirmModal');$('#clearBtn').onclick=()=>{m.hidden=false};$('#confirmNo').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
 $('#confirmYes').onclick=()=>{Object.keys(cart).forEach(k=>delete cart[k]);m.hidden=true;refresh();toast('تم مسح السلة')};})();
 
-(function(){const b=$('#toTop');addEventListener('scroll',()=>{b.classList.toggle('show',scrollY>900)},{passive:true});b.onclick=()=>scrollTo(0,0)})();
+(function(){const b=$('#toTop'),f=$('#footer');addEventListener('scroll',()=>{const atF=f&&f.getBoundingClientRect().top<innerHeight-120;b.classList.toggle('show',scrollY>900&&!atF)},{passive:true});b.onclick=()=>scrollTo(0,0)})();
 
 /* live menu from the dashboard database (falls back to the static menu above) */
 async function loadRemoteMenu(){
