@@ -129,22 +129,17 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('sh
 /* scroll: reveal + active category */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});
 function spy(){
-  let cur=secs[0];secs.forEach(s=>{if(!s.hidden&&s.getBoundingClientRect().top<160)cur=s});
+  const nb=$('#catnav');const lim=(nb?nb.getBoundingClientRect().bottom:160)+6;let cur=secs[0];secs.forEach(s=>{if(!s.hidden&&s.getBoundingClientRect().top<lim)cur=s});
   catsEl.querySelectorAll('a').forEach(a=>{const on=a.dataset.id===cur.id;if(on&&!a.classList.contains('on')){const r=a.getBoundingClientRect(),p=catsEl.getBoundingClientRect();catsEl.scrollTo({left:catsEl.scrollLeft+(r.left-p.left)-p.width/2+r.width/2,behavior:'smooth'})}a.classList.toggle('on',on)});
 }
 addEventListener('scroll',spy,{passive:true});spy();
 
-/* sticky header: opaque once the artwork has scrolled past it */
+/* pinned top block: keep --bbh equal to the real artwork height */
 (function(){
-  const hb=$('#headbar'),bn=document.querySelector('.bw-banner');
-  if(!hb||!bn)return;
-  let lim=0;
-  const calc=()=>{lim=bn.offsetTop+bn.offsetHeight-hb.offsetHeight};
-  const sync=()=>{hb.classList.toggle('stuck',scrollY>lim+0.5)};
-  calc();sync();
-  addEventListener('scroll',sync,{passive:true});
-  addEventListener('resize',()=>{calc();sync()},{passive:true});
-  addEventListener('load',()=>{calc();sync()});
+  const tb=$('#bwtop');if(!tb)return;
+  const sync=()=>document.documentElement.style.setProperty('--bbh',tb.offsetHeight+'px');
+  sync();addEventListener('resize',sync,{passive:true});addEventListener('load',sync);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 })();
 
 /* preloader */
@@ -170,7 +165,7 @@ function runSearch(){const q=qEl.value;let any=false;
   document.querySelectorAll('.sec').forEach(sec=>{let n=0;sec.querySelectorAll('.card').forEach(c=>{const m=matches(c,q);c.hidden=!m;if(m){n++;c.classList.add('in')}});sec.hidden=n===0;if(n)any=true});
   emptyEl.hidden=any||!q.trim();$('#qClear').hidden=!q;
   document.body.classList.toggle('searching',!!q.trim());
-  if(q.trim()){const sb=document.querySelector('.searchbar');const hb=$('#headbar'),cn=$('#catnav');const off=(hb?hb.offsetHeight:0)+(cn?cn.offsetHeight:0)+8;const y=sb.getBoundingClientRect().top+scrollY-off;if(Math.abs(scrollY-y)>2&&scrollY>y)window.scrollTo({top:y,behavior:'instant'})}}
+  if(q.trim()){const sb=document.querySelector('.searchbar');const tb=$('#bwtop'),cn=$('#catnav');const off=(tb?tb.offsetHeight:0)+(cn?cn.offsetHeight:0)+8;const y=sb.getBoundingClientRect().top+scrollY-off;if(Math.abs(scrollY-y)>2&&scrollY>y)window.scrollTo({top:y,behavior:'instant'})}}
 qEl.addEventListener('input',runSearch);
 $('#qClear').onclick=()=>{qEl.value='';runSearch();qEl.focus()};
 

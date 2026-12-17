@@ -260,7 +260,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
 #lbX{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
 
 /* ---- branch phone strip (top of page, above the header) ---- */
-:root{--bbh:calc(158 * var(--u))}
+:root{--bbh:22.56vw}
 
 /* ===== 2026-12 header redesign: maroon banner with cream wave + gold ribbon ===== */
 /* ===== header v2: banner, wave and gold line traced from the reference screenshot ===== */
@@ -268,13 +268,13 @@ html.lbopen,html.lbopen body{overflow:hidden}
 @font-face{font-family:'Manrope';src:url(fonts/Manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'BW Display';src:url(fonts/ArchivoVar.woff2) format('woff2');
   font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-.bw-banner{position:relative;z-index:auto;width:100%;aspect-ratio:2048/768;overflow:visible;border-radius:0;
+.bw-banner{position:relative;z-index:auto;width:100%;aspect-ratio:2048/462;overflow:hidden;border-radius:0;
   background:radial-gradient(54% 52% at 36% 40%,rgba(152,10,14,.7),rgba(152,10,14,0) 74%),
              linear-gradient(180deg,#460303 0%,#520404 55%,#470303 100%)}
 .bw-deco{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .bw-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .bw-wave-img{position:absolute;top:0;left:0;width:100%;height:auto;display:block;z-index:0}
-.bw-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(247,240,228,0) 0%,var(--bg) 100%)}
+.bw-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(247,240,228,0) 0%,var(--bg) 100%)}
 .bw-wave #bwCream .c1{stop-color:#f8ecd3}
 .bw-wave #bwCream .c2{stop-color:var(--bg)}
 .bw-gold-g{filter:drop-shadow(0 0 calc(3 * var(--u)) rgba(255,193,108,.28)) drop-shadow(0 calc(1.2 * var(--u)) calc(2.5 * var(--u)) rgba(110,55,10,.18))}
@@ -310,10 +310,8 @@ html.lbopen,html.lbopen body{overflow:hidden}
 .bw-panel .hero-branches .calls a{padding:7px 10px;font-size:13.5px}
 
 /* sticky header: brand + cart + contact, pinned above the artwork */
-.bw-headbar{position:sticky;top:0;z-index:45;background:transparent;
-  transition:background .18s ease,box-shadow .18s ease}
-.bw-headbar.stuck{background:color-mix(in srgb,var(--bg) 95%,transparent);
-  backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(80,40,20,.07)}
+.bw-top{position:sticky;top:0;z-index:45;background:var(--bg)}
+.bw-headbar{position:absolute;top:0;left:0;right:0;z-index:5;background:transparent}
 .bw-row{position:relative;top:auto;left:auto;right:auto;z-index:2;display:flex;align-items:flex-start;
   justify-content:space-between;gap:calc(10 * var(--u));
   padding:calc(18 * var(--u)) calc(51 * var(--u)) 0 calc(117 * var(--u))}
@@ -325,10 +323,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
 .bw-cart svg{width:calc(34 * var(--u));height:calc(34 * var(--u))}
 .bw-cart .badge{top:calc(-9 * var(--u));inset-inline-start:calc(-9 * var(--u));
   min-width:calc(28 * var(--u));height:calc(28 * var(--u));font-size:calc(16 * var(--u));padding:0 calc(4 * var(--u))}
-.bw-headbar.stuck .bw-brand span{color:var(--fg)}
-.bw-headbar.stuck .bw-cart{border-color:var(--line);background:var(--bg2);color:var(--fg)}
-.bw-headbar.stuck .bw-contact{border-color:var(--ac);background:var(--ac);color:var(--ac-fg)}
-.bw-banner{margin-top:calc(-158 * var(--u))}
+.bw-banner{margin-top:0}
 .bw-panel{z-index:50}
 #catnav{top:var(--bbh)}
 #toast{top:calc(var(--bbh) + 66px)}
