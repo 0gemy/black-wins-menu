@@ -160,7 +160,7 @@ $('#qClear').onclick=()=>{qEl.value='';runSearch();qEl.focus()};
 
 qEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();qEl.blur();const t=document.querySelector('.searchbar');if(t)t.scrollIntoView({block:'start'})}});
 (function(){const m=$('#shareModal'),L='https://0gemy.github.io/black-wins-menu/';
-$('#shareBtn').onclick=()=>{m.hidden=false};$('#shareClose').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
+const sb=$('#shareBtn'); if(sb) sb.onclick=()=>{m.hidden=false};$('#shareClose').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
 $('#copyLink').onclick=async()=>{const b=$('#copyLink');try{await navigator.clipboard.writeText(L)}catch(x){const t=document.createElement('input');t.value=L;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ اللينك',1800)};})();
 
 (function(){const m=$('#confirmModal');$('#clearBtn').onclick=()=>{m.hidden=false};$('#confirmNo').onclick=()=>{m.hidden=true};m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
