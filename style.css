@@ -231,15 +231,15 @@ html.lbopen,html.lbopen body{overflow:hidden}
 /* ===== header v2: banner, wave and gold line traced from the reference screenshot ===== */
 @font-face{font-family:'BW Display';src:url(fonts/ArchivoVar.woff2) format('woff2');
   font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-.bw-banner{position:relative;z-index:auto;width:100%;aspect-ratio:1983/793;overflow:visible;border-radius:0;
+.bw-banner{position:relative;z-index:auto;width:100%;aspect-ratio:2048/768;overflow:visible;border-radius:0;
   background:radial-gradient(54% 52% at 36% 40%,rgba(152,10,14,.7),rgba(152,10,14,0) 74%),
              linear-gradient(180deg,#460303 0%,#520404 55%,#470303 100%)}
 .bw-deco{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .bw-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .bw-wave-img{position:absolute;top:0;left:0;width:100%;height:auto;display:block;z-index:0}
-.bw-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(247,240,228,0) 0%,var(--bg) 100%)}
+.bw-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(247,240,228,0) 0%,var(--bg) 100%)}
 [data-theme=dark] .bw-wave-img{filter:brightness(.65) saturate(.95)}
-[data-theme=dark] .bw-banner::after{height:72%;background:linear-gradient(180deg,rgba(23,17,15,0) 0%,var(--bg) 34%)}
+[data-theme=dark] .bw-banner::after{height:36%;background:linear-gradient(180deg,rgba(23,17,15,0) 0%,var(--bg) 34%)}
 .bw-wave #bwCream .c1{stop-color:#f8ecd3}
 .bw-wave #bwCream .c2{stop-color:var(--bg)}
 [data-theme=dark] .bw-wave #bwCream .c1{stop-color:#1d1411}
@@ -276,7 +276,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
 .bw-panel .hero-branches .calls a{padding:7px 10px;font-size:13.5px}
 
 /* header actions row now sits on the cream, left aligned, not sticky */
-.top{position:relative;z-index:32;justify-content:flex-end;margin-top:calc(-224.6 * var(--u));padding:0 16px;background:none;
+.top{position:relative;z-index:32;justify-content:flex-end;margin-top:calc(-184 * var(--u));padding:0 16px;background:none;
   border-bottom:0;backdrop-filter:none}
 #catnav{top:var(--bbh)}
 #toast{top:calc(var(--bbh) + 14px)}
