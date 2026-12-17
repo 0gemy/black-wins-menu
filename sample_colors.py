@@ -1,0 +1,15 @@
+from PIL import Image
+ref = Image.open('/downloads/bw-prep/ref-header.png').convert('RGB')
+live = Image.open('/downloads/bw-prep/top390.png').convert('RGB').crop((0,0,780,162)).resize((1024,232), Image.LANCZOS)
+def avg(im, box):
+    r=im.crop(box); px=list(r.getdata())
+    n=len(px)
+    return tuple(round(sum(p[i] for p in px)/n) for i in range(3))
+print('ref maroon  ', avg(ref,(300,20,520,60)))
+print('live maroon ', avg(live,(300,20,520,60)))
+print('ref maroon R', avg(ref,(700,150,780,180)))
+print('live maroon R', avg(live,(700,150,780,180)))
+print('ref cream   ', avg(ref,(60,200,300,228)))
+print('live cream  ', avg(live,(60,200,300,228)))
+print('ref gold mid', avg(ref,(400,150,460,158)))
+print('live gold mid', avg(live,(400,150,460,158)))

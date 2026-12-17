@@ -234,7 +234,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
 .bw-banner{position:relative;z-index:30;width:100%;aspect-ratio:1024/212;overflow:visible;border-radius:0;
   background:radial-gradient(54% 52% at 36% 40%,rgba(152,10,14,.7),rgba(152,10,14,0) 74%),
              linear-gradient(180deg,#460303 0%,#520404 55%,#470303 100%)}
-.bw-deco{position:absolute;top:0;left:0;width:100%;height:109.43%;z-index:1;pointer-events:none}
+.bw-deco{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .bw-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .bw-wave #bwCream .c1{stop-color:#f8ecd3}
 .bw-wave #bwCream .c2{stop-color:var(--bg)}
@@ -244,7 +244,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
   z-index:1;pointer-events:none}
 .bw-row{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:flex-start;
   justify-content:space-between;
-  padding:calc(33 * var(--u)) calc(51 * var(--u)) 0 calc(117 * var(--u))}
+  padding:calc(18 * var(--u)) calc(51 * var(--u)) 0 calc(117 * var(--u))}
 .bw-brand{display:flex;align-items:center;gap:calc(26 * var(--u));text-decoration:none;
   direction:ltr;line-height:1}
 .bw-brand img{border-radius:50%;width:calc(140 * var(--u));height:calc(140 * var(--u));
@@ -272,7 +272,7 @@ html.lbopen,html.lbopen body{overflow:hidden}
 .bw-panel .hero-branches .calls a{padding:7px 10px;font-size:13.5px}
 
 /* header actions row now sits on the cream, left aligned, not sticky */
-.top{position:relative;z-index:32;justify-content:flex-end;margin-top:calc(-54 * var(--u));padding:0 16px;background:none;
+.top{position:relative;z-index:32;justify-content:flex-end;margin-top:calc(-70 * var(--u));padding:0 16px;background:none;
   border-bottom:0;backdrop-filter:none}
 #catnav{top:var(--bbh)}
 #toast{top:calc(var(--bbh) + 14px)}

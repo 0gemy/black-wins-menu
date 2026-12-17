@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" src="frame-index.html" style="width:390px;height:900px;border:0"></iframe>
+<pre id="o"></pre>
+<script>
+var f=document.getElementById('f');
+f.onload=function(){setTimeout(function(){
+  var d=f.contentDocument;
+  var q=function(s){var e=d.querySelector(s); if(!e) return null; var r=e.getBoundingClientRect(); return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)];};
+  document.title = JSON.stringify({
+    banner:q('.bw-banner'), deco:q('.bw-deco'), row:q('.bw-row'), brand:q('.bw-brand'),
+    logo:q('.bw-brand img'), mark:q('.bw-brand span'), pill:q('.bw-contact'),
+    top:q('.top'), title:q('.bw-title'), cta:q('.bw-cta'),
+    u:getComputedStyle(d.documentElement).getPropertyValue('--u')
+  });
+},400)};
+</script></body></html>

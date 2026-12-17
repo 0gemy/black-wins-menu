@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#777}
+iframe{border:0;display:block}
+</style></head><body>
+<iframe id="f" src="frame-index.html" scrolling="no"></iframe>
+<script>
+const q=new URLSearchParams(location.search);
+const w=+(q.get('w')||390), h=+(q.get('h')||1300);
+const f=document.getElementById('f');
+f.style.width=w+'px'; f.style.height=h+'px';
+f.addEventListener('load',()=>{
+  const d=f.contentDocument, win=f.contentWindow;
+  const st=d.createElement('style');
+  st.textContent='#preloader{display:none!important}.card{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}';
+  d.head.appendChild(st);
+  setTimeout(()=>{
+    if(q.get('long')){
+      const cards=[...d.querySelectorAll('.card')];
+      const longs=['فراخ مشوية على الفحم بالتوابل الخاصة وصوص الثومية البلدي مع أرز',
+                   'كفتة مشوية بالخضار'];
+      cards.slice(0,2).forEach((c,i)=>{const h3=c.querySelector('h3'); if(h3) h3.textContent=longs[i];});
+      const lbl=cards[2]&&cards[2].querySelector('.lbl'); if(lbl) lbl.textContent='الحجم العائلي الكبير جداً';
+    }
+    const sec=d.querySelector('.sec');
+    if(q.get('lb')){
+      let n=0;
+      const iv=setInterval(()=>{
+        const t=d.querySelector('.card .thumb');
+        if(t){clearInterval(iv);t.click();document.title='clicked';}
+        if(++n>60)clearInterval(iv);
+      },100);
+    } else if(sec){
+      win.scrollTo(0, sec.getBoundingClientRect().top + win.scrollY - 8);
+    }
+  }, 2500);
+});
+</script></body></html>
