@@ -66,8 +66,55 @@ main{max-width:1100px;margin:0 auto;padding:8px 16px}
 .step button{width:30px;height:30px;border-radius:50%;font-size:18px;font-weight:700;background:var(--ac);color:var(--ac-fg)}
 .step b{min-width:28px;text-align:center}
 
-footer{text-align:center;padding:36px 16px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
-footer img{border-radius:50%;margin-bottom:8px}
+/* ===== artwork footer: his background image + real content on top ===== */
+body{padding-bottom:0}
+.fw{position:relative;width:100%;margin:0;padding:0;border:0;background:var(--bg);text-align:center;
+  color:inherit;font-size:0;line-height:0;--u:calc(1vw / 16.72)}
+.fw-bg{display:block;width:100%;height:auto}
+.fw-in{position:absolute;inset:0;direction:ltr;z-index:2}
+.fw-top{position:absolute;top:0;left:0;right:0;height:calc(112 * var(--u));z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 48%,transparent 100%)}
+[data-theme=dark] .fw-bg{filter:brightness(.62) saturate(.95)}
+[data-theme=dark] .fw-disc{filter:brightness(.85)}
+.fw-defs{position:absolute;width:0;height:0;overflow:hidden}
+.fw-disc{position:absolute;left:calc(635 * var(--u));top:calc(199 * var(--u));
+  width:calc(402 * var(--u));height:calc(402 * var(--u));z-index:2;pointer-events:none;
+  filter:drop-shadow(0 calc(2 * var(--u)) calc(7 * var(--u)) rgba(30,0,0,.5))}
+.fw-lbl,.fw-tel{position:absolute;display:flex;align-items:center;text-decoration:none}
+.fw-lbl{width:calc(447 * var(--u));height:calc(101 * var(--u));border-radius:calc(50.5 * var(--u));
+  gap:calc(37 * var(--u));padding-left:calc(12 * var(--u));justify-content:flex-start;color:#6d0d12;
+  background:linear-gradient(104deg,#fff5e6 0%,#fceacb 40%,#f4dcac 72%,#ddc07c 100%);
+  box-shadow:0 calc(5 * var(--u)) calc(14 * var(--u)) rgba(35,0,0,.42),
+             inset 0 calc(1.6 * var(--u)) calc(2.4 * var(--u)) rgba(255,255,255,.55),
+             inset 0 0 0 calc(1.4 * var(--u)) rgba(206,158,84,.5)}
+.fw-lbl span{font-family:'Baloo Bhaijaan 2','Cairo',var(--font);font-weight:800;font-size:calc(50.5 * var(--u));
+  line-height:1;white-space:nowrap;transform:translateY(calc(-6.5 * var(--u)))}
+.fw-pin{width:calc(94 * var(--u));height:calc(85 * var(--u));flex:0 0 auto}
+.fw-tel{width:calc(527 * var(--u));height:calc(107 * var(--u));gap:calc(30 * var(--u));justify-content:center;
+  transform:translateX(calc(-6.5 * var(--u)))}
+.fw-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fw-ph{width:calc(72 * var(--u));height:calc(72 * var(--u));flex:0 0 auto}
+.fw-num{font-family:'BW Display',var(--font);font-weight:700;font-stretch:84%;font-size:calc(54.9 * var(--u));
+  color:#fff;line-height:1;letter-spacing:calc(1 * var(--u));white-space:nowrap;
+  transform:translateY(calc(5 * var(--u)))}
+.fw-fb{position:absolute;width:calc(130 * var(--u));height:calc(130 * var(--u));border-radius:50%;
+  display:grid;place-items:center;text-decoration:none;background:rgba(150,6,6,.42);z-index:3;
+  box-shadow:0 0 0 calc(5 * var(--u)) #d0912f,0 0 calc(24 * var(--u)) calc(3 * var(--u)) rgba(255,150,70,.4)}
+.fw-fb svg{width:calc(130 * var(--u));height:calc(126 * var(--u));fill:#fff}
+.fw-rule{position:absolute;height:calc(4 * var(--u));border-radius:calc(2 * var(--u));z-index:2;
+  box-shadow:0 0 calc(7 * var(--u)) rgba(255,180,90,.35)}
+.fw-rule--l{background:linear-gradient(90deg,#cfa055,#e8c07c 40%,#fbe6ba)}
+.fw-rule--r{background:linear-gradient(270deg,#cfa055,#e8c07c 40%,#fbe6ba)}
+.fw-lbl.a{left:calc(88 * var(--u));top:calc(374 * var(--u))}
+.fw-lbl.b{left:calc(1137 * var(--u));top:calc(374 * var(--u))}
+.fw-tel.a{left:calc(49 * var(--u))}
+.fw-tel.b{left:calc(1096 * var(--u))}
+.fw-tel.t1{top:calc(489 * var(--u))}
+.fw-tel.t2{top:calc(607 * var(--u))}
+.fw-fb{left:calc(771.5 * var(--u));top:calc(619 * var(--u))}
+.fw-rule--l{left:calc(599 * var(--u));top:calc(673 * var(--u));width:calc(144 * var(--u))}
+.fw-rule--r{left:calc(932 * var(--u));top:calc(673 * var(--u));width:calc(144 * var(--u))}
+
 
 .fab{position:fixed;z-index:40;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:10px;justify-content:center;background:var(--ac);color:var(--ac-fg);padding:14px 18px;border-radius:99px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
 .fab b{background:var(--ac-fg);color:var(--ac);border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
@@ -229,6 +276,8 @@ html.lbopen,html.lbopen body{overflow:hidden}
 
 /* ===== 2026-12 header redesign: maroon banner with cream wave + gold ribbon ===== */
 /* ===== header v2: banner, wave and gold line traced from the reference screenshot ===== */
+@font-face{font-family:'Poppins';src:url(fonts/Poppins.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/Manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'BW Display';src:url(fonts/ArchivoVar.woff2) format('woff2');
   font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .bw-banner{position:relative;z-index:auto;width:100%;aspect-ratio:2048/768;overflow:visible;border-radius:0;
