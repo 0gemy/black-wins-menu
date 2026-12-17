@@ -225,11 +225,11 @@ footer img{border-radius:50%;margin-bottom:8px}
 @font-face{font-family:'BW Display';src:url(fonts/ArchivoVar.woff2) format('woff2');
   font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .bw-banner{position:relative;z-index:30;width:100%;aspect-ratio:1024/212;overflow:visible;border-radius:0;
-  background:radial-gradient(78% 62% at 34% 96%,rgba(176,14,18,.95),rgba(176,14,18,0) 76%),
-             linear-gradient(180deg,#4a0404 0%,#560505 52%,#4b0404 100%)}
+  background:radial-gradient(54% 52% at 36% 40%,rgba(152,10,14,.9),rgba(152,10,14,0) 74%),
+             linear-gradient(180deg,#460303 0%,#520404 55%,#470303 100%)}
 .bw-deco{position:absolute;top:0;left:0;width:100%;height:109.43%;z-index:1;pointer-events:none}
 .bw-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.bw-doodle{position:absolute;top:calc(-58 * var(--u));left:0;width:calc(252 * var(--u));height:auto;
+.bw-doodle{position:absolute;top:calc(-40 * var(--u));left:0;width:calc(285 * var(--u));height:auto;
   z-index:1;pointer-events:none}
 .bw-row{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:flex-start;
   justify-content:space-between;
@@ -237,7 +237,7 @@ footer img{border-radius:50%;margin-bottom:8px}
 .bw-brand{display:flex;align-items:center;gap:calc(26 * var(--u));text-decoration:none;
   direction:ltr;line-height:1}
 .bw-brand img{border-radius:50%;width:calc(140 * var(--u));height:calc(140 * var(--u));
-  box-shadow:0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.45)}
+  box-shadow:0 0 0 calc(3.2 * var(--u)) #c9a05c, 0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.45)}
 .bw-brand span{font-family:'BW Display',var(--font);font-weight:720;font-stretch:68%;
   font-size:calc(54 * var(--u));color:#fdf3e2;white-space:nowrap;letter-spacing:calc(.3 * var(--u));
   position:relative;top:calc(-12 * var(--u))}
