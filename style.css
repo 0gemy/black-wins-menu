@@ -225,10 +225,8 @@ footer img{border-radius:50%;margin-bottom:8px}
 @font-face{font-family:'BW Display';src:url(fonts/ArchivoVar.woff2) format('woff2');
   font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .bw-banner{position:relative;z-index:30;width:100%;aspect-ratio:1024/250;overflow:visible;border-radius:0;
-  background:radial-gradient(120% 90% at 44% 104%,rgba(206,32,26,.58),rgba(206,32,26,0) 60%),
-             radial-gradient(70% 60% at 18% 60%,rgba(150,18,18,.35),rgba(150,18,18,0) 70%),
-             radial-gradient(60% 46% at 66% 92%,rgba(214,96,34,.34),rgba(214,96,34,0) 72%),
-             linear-gradient(180deg,#3b0303 0%,#4e0505 30%,#680a0d 66%,#7a1014 100%)}
+  background:radial-gradient(74% 50% at 42% 80%,rgba(158,10,15,.92),rgba(158,10,15,0) 74%),
+             linear-gradient(180deg,#4a0404 0%,#560505 52%,#4b0404 100%)}
 .bw-deco{position:absolute;top:0;left:0;width:100%;height:120%;z-index:1;pointer-events:none}
 .bw-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .bw-doodle{position:absolute;top:calc(10 * var(--u));left:0;width:calc(252 * var(--u));height:auto;
